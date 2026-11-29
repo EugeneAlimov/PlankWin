@@ -15,7 +15,12 @@
 		<SelfContained>true</SelfContained>
 		<PublishSingleFile>true</PublishSingleFile>
 		<EnableCompressionInSingleFile>true</EnableCompressionInSingleFile>
-		<IncludeAllContentForSelfExtract>true</IncludeAllContentForSelfExtract>
+		<!-- Managed-сборки грузятся прямо из exe (в памяти); во временную папку распаковываются только
+		     нативные DLL WPF, а они загружаются сразу при старте и заблокированы, пока программа работает.
+		     С IncludeAllContentForSelfExtract распаковывалось всё, и редкие сборки (Accessibility.dll —
+		     нужна, только когда активен клиент MSAA/UIA) за дни работы вычищала очистка %TEMP%
+		     (Контроль памяти) → FileNotFoundException при показе подсказки. -->
+		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
 		<ApplicationManifest>app.manifest</ApplicationManifest>
 		<ApplicationIcon>icon.ico</ApplicationIcon>
 
